@@ -1,25 +1,44 @@
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+
+import AddTaskScreen from './screens/AddTaskScreen';
 import LoginScreen from './screens/LoginScreen';
 import SignupScreen from './screens/SignupScreen';
-import TaskListScreen from './screens/TaskListScreen';
 import TaskDetailScreen from './screens/TaskDetailScreen';
-import AddTaskScreen from './screens/AddTaskScreen';
+import TaskListScreen from './screens/TaskListScreen';
+import { TaskProvider } from './src/store';
 
 const Stack = createNativeStackNavigator();
 
 const App = () => {
   return (
-    <NavigationContainer>
-      <Stack.Navigator initialRouteName="Login">
-        <Stack.Screen name="Login" component={LoginScreen} />
-        <Stack.Screen name="Signup" component={SignupScreen} />
-        <Stack.Screen name="TaskList" component={TaskListScreen} />
-        <Stack.Screen name="TaskDetail" component={TaskDetailScreen} />
-        <Stack.Screen name="AddTask" component={AddTaskScreen} />
-      </Stack.Navigator>
-    </NavigationContainer>
+    <TaskProvider>
+      <NavigationContainer>
+        <Stack.Navigator
+          initialRouteName="Login"
+          screenOptions={{
+            headerStyle: { backgroundColor: '#fff' },
+            headerTintColor: '#0a7ea4',
+            headerTitleStyle: { fontWeight: '700' },
+            contentStyle: { backgroundColor: '#fff' },
+          }}>
+          <Stack.Screen name="Login" component={LoginScreen} options={{ headerShown: false }} />
+          <Stack.Screen name="Signup" component={SignupScreen} options={{ title: 'Sign up' }} />
+          <Stack.Screen
+            name="TaskList"
+            component={TaskListScreen}
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen
+            name="TaskDetail"
+            component={TaskDetailScreen}
+            options={{ title: 'Task' }}
+          />
+          <Stack.Screen name="AddTask" component={AddTaskScreen} options={{ title: 'New task' }} />
+        </Stack.Navigator>
+      </NavigationContainer>
+    </TaskProvider>
   );
 };
 
